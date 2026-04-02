@@ -1,0 +1,1 @@
+import{a as s}from"./_plugin-vue_export-helper-BcxAJGZz.js";const u=t=>s.get("/students",{params:t}),r=t=>s.post("/students",t),a=(t,e)=>s.put(`/students/${t}`,e),d=t=>s.delete(`/students/${t}`),c=()=>s.get("/students/grades"),o=()=>s.get("/students/classes"),g=()=>s.get("/students/statistics");export{u as a,c as b,o as c,d,r as e,g,a as u};

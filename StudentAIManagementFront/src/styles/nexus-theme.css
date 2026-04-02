@@ -1,0 +1,1473 @@
+/**
+ * NEXUS Design System
+ * 未来感学生管理系统 UI 风格指南
+ *
+ * 设计理念：
+ * - 沉浸式全屏设计
+ * - 玻璃拟态效果 (Glassmorphism)
+ * - 深色科技主题
+ * - 动态微交互动画
+ */
+
+/* ========================================
+   1. CSS 变量定义
+   ======================================== */
+:root {
+  /* 主色调 */
+  --nexus-bg-primary: #0a0a0f;
+  --nexus-bg-secondary: #0f1419;
+  --nexus-bg-tertiary: #151a23;
+
+  /* 强调色 */
+  --nexus-accent-cyan: #00f0ff;
+  --nexus-accent-purple: #7c3aed;
+  --nexus-accent-gradient: linear-gradient(135deg, var(--nexus-accent-cyan), var(--nexus-accent-purple));
+
+  /* 功能色 */
+  --nexus-success: #4ade80;
+  --nexus-warning: #fbbf24;
+  --nexus-error: #f87171;
+  --nexus-info: #60a5fa;
+
+  /* 文字颜色 */
+  --nexus-text-primary: #ffffff;
+  --nexus-text-secondary: rgba(255, 255, 255, 0.7);
+  --nexus-text-muted: rgba(255, 255, 255, 0.5);
+  --nexus-text-disabled: rgba(255, 255, 255, 0.3);
+
+  /* 玻璃效果 */
+  --nexus-glass-bg: rgba(255, 255, 255, 0.05);
+  --nexus-glass-border: rgba(255, 255, 255, 0.1);
+  --nexus-glass-hover: rgba(255, 255, 255, 0.08);
+
+  /* 发光效果 */
+  --nexus-glow-cyan: 0 0 20px rgba(0, 240, 255, 0.3);
+  --nexus-glow-purple: 0 0 20px rgba(124, 58, 237, 0.3);
+  --nexus-glow-success: 0 0 20px rgba(74, 222, 128, 0.3);
+
+  /* 字体 */
+  --nexus-font-display: 'Orbitron', sans-serif;
+  --nexus-font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --nexus-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* 圆角 */
+  --nexus-radius-sm: 8px;
+  --nexus-radius-md: 12px;
+  --nexus-radius-lg: 16px;
+  --nexus-radius-xl: 20px;
+  --nexus-radius-full: 9999px;
+
+  /* 阴影 */
+  --nexus-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --nexus-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --nexus-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --nexus-shadow-glow: 0 0 40px rgba(0, 240, 255, 0.15);
+
+  /* 过渡 */
+  --nexus-transition-fast: 0.15s ease;
+  --nexus-transition-normal: 0.3s ease;
+  --nexus-transition-slow: 0.5s ease;
+  --nexus-transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 间距 */
+  --nexus-space-xs: 4px;
+  --nexus-space-sm: 8px;
+  --nexus-space-md: 16px;
+  --nexus-space-lg: 24px;
+  --nexus-space-xl: 32px;
+  --nexus-space-2xl: 48px;
+}
+
+/* ========================================
+   2. 基础重置
+   ======================================== */
+.nexus-theme,
+[class*="nexus-"] {
+  font-family: var(--nexus-font-body);
+  color: var(--nexus-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   3. 动态背景
+   ======================================== */
+.nexus-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.nexus-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: nexusGridMove 20s linear infinite;
+}
+
+@keyframes nexusGridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(60px, 60px); }
+}
+
+.nexus-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: nexusOrbFloat 20s ease-in-out infinite;
+}
+
+.nexus-orb--cyan {
+  width: 500px;
+  height: 500px;
+  background: var(--nexus-accent-cyan);
+  top: -200px;
+  left: -200px;
+}
+
+.nexus-orb--purple {
+  width: 400px;
+  height: 400px;
+  background: var(--nexus-accent-purple);
+  bottom: -150px;
+  right: -150px;
+  animation-delay: -7s;
+}
+
+.nexus-orb--center {
+  width: 300px;
+  height: 300px;
+  background: var(--nexus-accent-gradient);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -14s;
+}
+
+@keyframes nexusOrbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(50px, 50px) scale(1.1); }
+  50% { transform: translate(0, 100px) scale(0.9); }
+  75% { transform: translate(-50px, 50px) scale(1.05); }
+}
+
+/* ========================================
+   4. 按钮组件
+   ======================================== */
+.nexus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexus-space-sm);
+  padding: 10px 20px;
+  border-radius: var(--nexus-radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--nexus-font-body);
+  cursor: pointer;
+  transition: all var(--nexus-transition-normal);
+  border: none;
+  outline: none;
+}
+
+.nexus-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 主要按钮 */
+.nexus-btn--primary {
+  background: var(--nexus-accent-gradient);
+  color: #fff;
+  box-shadow: var(--nexus-glow-cyan);
+}
+
+.nexus-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 240, 255, 0.4);
+}
+
+.nexus-btn--primary:active {
+  transform: translateY(0);
+}
+
+/* 次要按钮 */
+.nexus-btn--secondary {
+  background: var(--nexus-glass-bg);
+  color: var(--nexus-text-secondary);
+  border: 1px solid var(--nexus-glass-border);
+}
+
+.nexus-btn--secondary:hover {
+  background: var(--nexus-glass-hover);
+  border-color: rgba(0, 240, 255, 0.3);
+  color: var(--nexus-text-primary);
+}
+
+/* 幽灵按钮 */
+.nexus-btn--ghost {
+  background: transparent;
+  color: var(--nexus-text-muted);
+  border: 1px solid var(--nexus-glass-border);
+}
+
+.nexus-btn--ghost:hover {
+  color: var(--nexus-text-primary);
+  border-color: var(--nexus-glass-border);
+  background: var(--nexus-glass-bg);
+}
+
+/* 危险按钮 */
+.nexus-btn--danger {
+  background: rgba(248, 113, 113, 0.2);
+  color: var(--nexus-error);
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.nexus-btn--danger:hover {
+  background: rgba(248, 113, 113, 0.3);
+}
+
+/* 按钮尺寸 */
+.nexus-btn--sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.nexus-btn--lg {
+  padding: 14px 28px;
+  font-size: 14px;
+}
+
+/* 图标按钮 */
+.nexus-btn--icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--nexus-radius-sm);
+}
+
+/* ========================================
+   5. 输入框组件
+   ======================================== */
+.nexus-input {
+  position: relative;
+}
+
+.nexus-input input,
+.nexus-input select,
+.nexus-input textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--nexus-glass-bg);
+  border: 1px solid var(--nexus-glass-border);
+  border-radius: var(--nexus-radius-md);
+  color: var(--nexus-text-primary);
+  font-size: 13px;
+  font-family: var(--nexus-font-body);
+  transition: all var(--nexus-transition-normal);
+}
+
+.nexus-input input::placeholder,
+.nexus-input textarea::placeholder {
+  color: var(--nexus-text-disabled);
+}
+
+.nexus-input input:focus,
+.nexus-input select:focus,
+.nexus-input textarea:focus {
+  outline: none;
+  border-color: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+}
+
+.nexus-input select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.nexus-input select option {
+  background: var(--nexus-bg-secondary);
+  color: var(--nexus-text-primary);
+}
+
+/* 输入框标签 */
+.nexus-input label {
+  display: block;
+  font-size: 12px;
+  color: var(--nexus-text-muted);
+  margin-bottom: var(--nexus-space-xs);
+  font-weight: 500;
+}
+
+.nexus-input label .required {
+  color: var(--nexus-error);
+}
+
+/* ========================================
+   6. 卡片组件
+   ======================================== */
+.nexus-card {
+  background: var(--nexus-glass-bg);
+  border: 1px solid var(--nexus-glass-border);
+  border-radius: var(--nexus-radius-xl);
+  overflow: hidden;
+  transition: all var(--nexus-transition-normal);
+}
+
+.nexus-card:hover {
+  border-color: rgba(0, 240, 255, 0.2);
+  box-shadow: var(--nexus-shadow-glow);
+}
+
+.nexus-card__header {
+  padding: var(--nexus-space-md) var(--nexus-space-lg);
+  border-bottom: 1px solid var(--nexus-glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nexus-card__title {
+  font-family: var(--nexus-font-display);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-space-sm);
+}
+
+.nexus-card__title::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--nexus-accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--nexus-accent-cyan);
+}
+
+.nexus-card__body {
+  padding: var(--nexus-space-lg);
+}
+
+/* 玻璃卡片 */
+.nexus-glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--nexus-radius-xl);
+}
+
+/* ========================================
+   7. 表格组件
+   ======================================== */
+.nexus-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.nexus-table thead {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.nexus-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--nexus-text-muted);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--nexus-glass-border);
+  white-space: nowrap;
+}
+
+.nexus-table td {
+  padding: 14px 16px;
+  color: var(--nexus-text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+}
+
+.nexus-table tbody tr {
+  transition: background var(--nexus-transition-fast);
+}
+
+.nexus-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* 表格单元格样式 */
+.nexus-table .cell-id {
+  font-family: var(--nexus-font-display);
+  font-size: 11px;
+  color: var(--nexus-text-disabled);
+}
+
+.nexus-table .cell-code {
+  font-family: var(--nexus-font-mono);
+  font-size: 12px;
+  color: var(--nexus-accent-cyan);
+  background: rgba(0, 240, 255, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* ========================================
+   8. 状态徽章
+   ======================================== */
+.nexus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--nexus-radius-full);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.nexus-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.nexus-badge--success {
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--nexus-success);
+}
+
+.nexus-badge--success .nexus-badge__dot {
+  background: var(--nexus-success);
+  box-shadow: 0 0 8px var(--nexus-success);
+}
+
+.nexus-badge--warning {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--nexus-warning);
+}
+
+.nexus-badge--warning .nexus-badge__dot {
+  background: var(--nexus-warning);
+  box-shadow: 0 0 8px var(--nexus-warning);
+}
+
+.nexus-badge--error {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--nexus-error);
+}
+
+.nexus-badge--error .nexus-badge__dot {
+  background: var(--nexus-error);
+  box-shadow: 0 0 8px var(--nexus-error);
+}
+
+.nexus-badge--info {
+  background: rgba(96, 165, 250, 0.15);
+  color: var(--nexus-info);
+}
+
+.nexus-badge--info .nexus-badge__dot {
+  background: var(--nexus-info);
+  box-shadow: 0 0 8px var(--nexus-info);
+}
+
+/* ========================================
+   9. 模态框组件
+   ======================================== */
+.nexus-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--nexus-space-lg);
+}
+
+.nexus-modal {
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  background: linear-gradient(180deg, rgba(20, 20, 35, 0.98), rgba(15, 15, 25, 0.98));
+  border: 1px solid var(--nexus-glass-border);
+  border-radius: var(--nexus-radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.nexus-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--nexus-space-md) var(--nexus-space-lg);
+  border-bottom: 1px solid var(--nexus-glass-border);
+}
+
+.nexus-modal__title {
+  font-family: var(--nexus-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.nexus-modal__close {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--nexus-radius-md);
+  border: 1px solid var(--nexus-glass-border);
+  background: var(--nexus-glass-bg);
+  color: var(--nexus-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--nexus-transition-fast);
+}
+
+.nexus-modal__close:hover {
+  background: rgba(248, 113, 113, 0.15);
+  border-color: rgba(248, 113, 113, 0.3);
+  color: var(--nexus-error);
+}
+
+.nexus-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--nexus-space-lg);
+}
+
+.nexus-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--nexus-space-md);
+  padding: var(--nexus-space-md) var(--nexus-space-lg);
+  border-top: 1px solid var(--nexus-glass-border);
+}
+
+/* ========================================
+   10. 页面标题组件
+   ======================================== */
+.nexus-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--nexus-space-lg);
+}
+
+.nexus-page-title {
+  font-family: var(--nexus-font-display);
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 var(--nexus-space-xs) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-space-md);
+  color: var(--nexus-text-primary);
+}
+
+.nexus-page-title__icon {
+  color: var(--nexus-accent-cyan);
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+.nexus-page-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--nexus-text-muted);
+}
+
+/* ========================================
+   11. 头像组件
+   ======================================== */
+.nexus-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--nexus-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.nexus-avatar--cyan {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(0, 240, 255, 0.1));
+  color: var(--nexus-accent-cyan);
+}
+
+.nexus-avatar--purple {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(124, 58, 237, 0.1));
+  color: var(--nexus-accent-purple);
+}
+
+.nexus-avatar--gradient {
+  background: var(--nexus-accent-gradient);
+  color: #fff;
+}
+
+/* ========================================
+   12. 指标卡片组件
+   ======================================== */
+.nexus-metric-card {
+  position: relative;
+  background: var(--nexus-glass-bg);
+  border: 1px solid var(--nexus-glass-border);
+  border-radius: var(--nexus-radius-xl);
+  padding: var(--nexus-space-lg);
+  overflow: hidden;
+}
+
+.nexus-metric-card__glow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(0, 240, 255, 0.1) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--nexus-transition-normal);
+}
+
+.nexus-metric-card:hover .nexus-metric-card__glow {
+  opacity: 1;
+}
+
+.nexus-metric-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--nexus-radius-md);
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(124, 58, 237, 0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nexus-accent-cyan);
+  font-size: 20px;
+  margin-bottom: var(--nexus-space-md);
+}
+
+.nexus-metric-card__value {
+  font-family: var(--nexus-font-display);
+  font-size: 36px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nexus-metric-card__label {
+  font-size: 13px;
+  color: var(--nexus-text-muted);
+  margin-top: var(--nexus-space-xs);
+}
+
+.nexus-metric-card__progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: var(--nexus-space-md);
+}
+
+.nexus-metric-card__progress-bar {
+  height: 100%;
+  background: var(--nexus-accent-gradient);
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+/* ========================================
+   13. 滚动条样式
+   ======================================== */
+.nexus-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.nexus-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nexus-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 3px;
+}
+
+.nexus-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+}
+
+/* ========================================
+   14. 动画效果
+   ======================================== */
+
+/* 淡入 */
+@keyframes nexusFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 向上滑入 */
+@keyframes nexusSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 向左滑入 */
+@keyframes nexusSlideLeft {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 缩放弹入 */
+@keyframes nexusScaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 脉冲 */
+@keyframes nexusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* 旋转 */
+@keyframes nexusSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 闪烁 */
+@keyframes nexusBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* 打字指示器 */
+@keyframes nexusTyping {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-8px); opacity: 1; }
+}
+
+/* 加载旋转 */
+.nexus-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(0, 240, 255, 0.2);
+  border-top-color: var(--nexus-accent-cyan);
+  border-radius: 50%;
+  animation: nexusSpin 1s linear infinite;
+}
+
+/* ========================================
+   15. 过渡动画类
+   ======================================== */
+
+/* 淡入淡出 */
+.nexus-fade-enter-active,
+.nexus-fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.nexus-fade-enter-from,
+.nexus-fade-leave-to {
+  opacity: 0;
+}
+
+/* 滑入滑出 */
+.nexus-slide-enter-active,
+.nexus-slide-leave-active {
+  transition: all 0.3s ease;
+}
+
+.nexus-slide-enter-from,
+.nexus-slide-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* 缩放 */
+.nexus-scale-enter-active,
+.nexus-scale-leave-active {
+  transition: all 0.3s ease;
+}
+
+.nexus-scale-enter-from,
+.nexus-scale-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* ========================================
+   16. 工具类
+   ======================================== */
+
+/* 文字渐变 */
+.nexus-text-gradient {
+  background: var(--nexus-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 发光文字 */
+.nexus-text-glow {
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+/* 发光边框 */
+.nexus-border-glow {
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+/* 玻璃效果 */
+.nexus-glass {
+  background: var(--nexus-glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--nexus-glass-border);
+}
+
+/* 隐藏滚动条 */
+.nexus-hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.nexus-hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 选中文字样式 */
+.nexus-theme ::selection {
+  background: rgba(0, 240, 255, 0.3);
+  color: #fff;
+}
+
+/* 聚焦样式 */
+.nexus-focus-visible:focus-visible {
+  outline: 2px solid var(--nexus-accent-cyan);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   17. 标签页组件
+   ======================================== */
+.nexus-tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.nexus-tabs__nav {
+  display: flex;
+  gap: var(--nexus-space-xs);
+  border-bottom: 1px solid var(--nexus-glass-border);
+  padding-bottom: 1px;
+  margin-bottom: var(--nexus-space-lg);
+}
+
+.nexus-tabs__tab {
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nexus-text-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--nexus-transition-normal);
+  position: relative;
+  bottom: -1px;
+}
+
+.nexus-tabs__tab:hover {
+  color: var(--nexus-text-secondary);
+}
+
+.nexus-tabs__tab--active {
+  color: var(--nexus-accent-cyan);
+  border-bottom-color: var(--nexus-accent-cyan);
+}
+
+.nexus-tabs__content {
+  animation: nexusFadeIn 0.3s ease;
+}
+
+/* ========================================
+   18. 统计卡片组件
+   ======================================== */
+.nexus-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-space-xs);
+}
+
+.nexus-stat__title {
+  font-size: 12px;
+  color: var(--nexus-text-muted);
+  font-weight: 500;
+}
+
+.nexus-stat__value {
+  font-family: var(--nexus-font-display);
+  font-size: 28px;
+  font-weight: 600;
+  background: var(--nexus-accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nexus-stat__suffix {
+  font-size: 14px;
+  color: var(--nexus-text-muted);
+  margin-left: 4px;
+}
+
+.nexus-stat--horizontal {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--nexus-space-md);
+}
+
+/* 统计行 */
+.nexus-stats-row {
+  display: flex;
+  gap: var(--nexus-space-2xl);
+  padding-top: var(--nexus-space-md);
+  border-top: 1px solid var(--nexus-glass-border);
+}
+
+/* ========================================
+   19. 进度条组件
+   ======================================== */
+.nexus-progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.nexus-progress--sm {
+  height: 3px;
+}
+
+.nexus-progress--lg {
+  height: 6px;
+}
+
+.nexus-progress__bar {
+  height: 100%;
+  background: var(--nexus-accent-gradient);
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.nexus-progress--success .nexus-progress__bar {
+  background: var(--nexus-success);
+}
+
+.nexus-progress--warning .nexus-progress__bar {
+  background: var(--nexus-warning);
+}
+
+.nexus-progress--error .nexus-progress__bar {
+  background: var(--nexus-error);
+}
+
+/* 进度条带文字 */
+.nexus-progress-labeled {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-space-sm);
+}
+
+.nexus-progress-labeled__text {
+  font-size: 12px;
+  color: var(--nexus-text-muted);
+  min-width: 40px;
+  text-align: right;
+}
+
+/* ========================================
+   20. 空状态组件
+   ======================================== */
+.nexus-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nexus-space-2xl);
+  color: var(--nexus-text-muted);
+}
+
+.nexus-empty__icon {
+  font-size: 64px;
+  margin-bottom: var(--nexus-space-md);
+  opacity: 0.5;
+  animation: nexusSpin 8s linear infinite;
+}
+
+.nexus-empty__text {
+  font-size: 14px;
+  margin: 0;
+}
+
+.nexus-empty__action {
+  margin-top: var(--nexus-space-lg);
+}
+
+/* ========================================
+   21. 双栏布局组件
+   ======================================== */
+.nexus-split-layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--nexus-space-lg);
+}
+
+.nexus-split-layout--equal {
+  grid-template-columns: 1fr 1fr;
+}
+
+.nexus-split-layout__aside {
+  min-width: 0;
+}
+
+.nexus-split-layout__main {
+  min-width: 0;
+}
+
+/* ========================================
+   22. 信息卡片组件
+   ======================================== */
+.nexus-info-card {
+  background: var(--nexus-glass-bg);
+  border: 1px solid var(--nexus-glass-border);
+  border-radius: var(--nexus-radius-xl);
+  padding: var(--nexus-space-lg);
+}
+
+.nexus-info-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nexus-space-lg);
+}
+
+.nexus-info-item {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-space-sm);
+}
+
+.nexus-info-item__label {
+  font-size: 13px;
+  color: var(--nexus-text-muted);
+}
+
+.nexus-info-item__value {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nexus-text-primary);
+}
+
+/* ========================================
+   23. 标签组件 (Tag)
+   ======================================== */
+.nexus-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--nexus-radius-sm);
+  border: 1px solid transparent;
+}
+
+.nexus-tag--default {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--nexus-text-secondary);
+}
+
+.nexus-tag--primary {
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--nexus-accent-cyan);
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+.nexus-tag--success {
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--nexus-success);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.nexus-tag--warning {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--nexus-warning);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.nexus-tag--danger {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--nexus-error);
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.nexus-tag--info {
+  background: rgba(96, 165, 250, 0.15);
+  color: var(--nexus-info);
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.nexus-tag--purple {
+  background: rgba(124, 58, 237, 0.15);
+  color: var(--nexus-accent-purple);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+/* ========================================
+   24. 课表组件
+   ======================================== */
+.nexus-schedule {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.nexus-schedule th {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--nexus-text-muted);
+  border: 1px solid var(--nexus-glass-border);
+  text-transform: uppercase;
+}
+
+.nexus-schedule td {
+  padding: 8px;
+  border: 1px solid var(--nexus-glass-border);
+  vertical-align: top;
+  min-width: 100px;
+  height: 60px;
+}
+
+.nexus-schedule-cell {
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: var(--nexus-radius-sm);
+  padding: 6px;
+  height: 100%;
+}
+
+.nexus-schedule-cell__name {
+  font-weight: 500;
+  color: var(--nexus-accent-cyan);
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+
+.nexus-schedule-cell__info {
+  color: var(--nexus-text-muted);
+  font-size: 10px;
+}
+
+/* ========================================
+   25. 搜索栏头部组件
+   ======================================== */
+.nexus-search-header {
+  display: flex;
+  gap: var(--nexus-space-sm);
+  margin-bottom: var(--nexus-space-md);
+}
+
+.nexus-search-header .nexus-input {
+  flex: 1;
+}
+
+/* ========================================
+   26. 面包屑组件
+   ======================================== */
+.nexus-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-space-sm);
+  font-size: 13px;
+  color: var(--nexus-text-muted);
+}
+
+.nexus-breadcrumb__item {
+  color: var(--nexus-text-muted);
+  text-decoration: none;
+  transition: color var(--nexus-transition-fast);
+}
+
+.nexus-breadcrumb__item:hover {
+  color: var(--nexus-accent-cyan);
+}
+
+.nexus-breadcrumb__separator {
+  color: var(--nexus-text-disabled);
+}
+
+.nexus-breadcrumb__item--active {
+  color: var(--nexus-text-primary);
+}
+
+/* ========================================
+   27. 警告/提示组件
+   ======================================== */
+.nexus-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nexus-space-md);
+  padding: var(--nexus-space-md) var(--nexus-space-lg);
+  border-radius: var(--nexus-radius-md);
+  font-size: 13px;
+}
+
+.nexus-alert__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.nexus-alert__content {
+  flex: 1;
+}
+
+.nexus-alert__title {
+  font-weight: 600;
+  margin-bottom: var(--nexus-space-xs);
+}
+
+.nexus-alert--info {
+  background: rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  color: var(--nexus-info);
+}
+
+.nexus-alert--success {
+  background: rgba(74, 222, 128, 0.1);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  color: var(--nexus-success);
+}
+
+.nexus-alert--warning {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  color: var(--nexus-warning);
+}
+
+.nexus-alert--error {
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  color: var(--nexus-error);
+}
+
+/* ========================================
+   28. 下拉选择框增强
+   ======================================== */
+.nexus-select {
+  position: relative;
+}
+
+.nexus-select select {
+  width: 100%;
+  padding: 10px 36px 10px 14px;
+  background: var(--nexus-glass-bg);
+  border: 1px solid var(--nexus-glass-border);
+  border-radius: var(--nexus-radius-md);
+  color: var(--nexus-text-primary);
+  font-size: 13px;
+  font-family: var(--nexus-font-body);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  transition: all var(--nexus-transition-normal);
+}
+
+.nexus-select select:hover {
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
+.nexus-select select:focus {
+  outline: none;
+  border-color: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+}
+
+.nexus-select select option {
+  background: var(--nexus-bg-secondary);
+  color: var(--nexus-text-primary);
+  padding: 8px;
+}
+
+/* ========================================
+   29. 数字输入框组件
+   ======================================== */
+.nexus-number-input {
+  display: flex;
+  align-items: center;
+  gap: var(--nexus-space-xs);
+}
+
+.nexus-number-input__btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--nexus-radius-sm);
+  border: 1px solid var(--nexus-glass-border);
+  background: var(--nexus-glass-bg);
+  color: var(--nexus-text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--nexus-transition-fast);
+}
+
+.nexus-number-input__btn:hover {
+  background: var(--nexus-glass-hover);
+  border-color: rgba(0, 240, 255, 0.3);
+  color: var(--nexus-accent-cyan);
+}
+
+.nexus-number-input input {
+  width: 80px;
+  text-align: center;
+  padding: 8px 12px;
+  background: var(--nexus-glass-bg);
+  border: 1px solid var(--nexus-glass-border);
+  border-radius: var(--nexus-radius-sm);
+  color: var(--nexus-text-primary);
+  font-size: 13px;
+  font-family: var(--nexus-font-display);
+}
+
+.nexus-number-input input:focus {
+  outline: none;
+  border-color: rgba(0, 240, 255, 0.5);
+}
+
+/* ========================================
+   30. 表单布局增强
+   ======================================== */
+.nexus-form {
+  width: 100%;
+}
+
+.nexus-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--nexus-space-md);
+}
+
+.nexus-form__grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.nexus-form__grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.nexus-form__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexus-space-xs);
+}
+
+.nexus-form__item--full {
+  grid-column: 1 / -1;
+}
+
+.nexus-form__item label {
+  font-size: 12px;
+  color: var(--nexus-text-muted);
+  font-weight: 500;
+}
+
+.nexus-form__item label .required {
+  color: var(--nexus-error);
+  margin-left: 2px;
+}
+
+.nexus-form__item input,
+.nexus-form__item select,
+.nexus-form__item textarea {
+  padding: 12px 14px;
+  background: var(--nexus-glass-bg);
+  border: 1px solid var(--nexus-glass-border);
+  border-radius: var(--nexus-radius-md);
+  color: var(--nexus-text-primary);
+  font-size: 13px;
+  font-family: var(--nexus-font-body);
+  transition: all var(--nexus-transition-normal);
+}
+
+.nexus-form__item input:focus,
+.nexus-form__item select:focus,
+.nexus-form__item textarea:focus {
+  outline: none;
+  border-color: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+}
+
+.nexus-form__item textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ========================================
+   31. 响应式布局
+   ======================================== */
+@media (max-width: 1200px) {
+  .nexus-form__grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .nexus-split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .nexus-stats-row {
+    flex-wrap: wrap;
+    gap: var(--nexus-space-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .nexus-form__grid,
+  .nexus-form__grid--3,
+  .nexus-form__grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .nexus-tabs__nav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nexus-stats-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--nexus-space-md);
+  }
+}
